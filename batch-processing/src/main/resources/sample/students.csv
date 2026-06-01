@@ -1,0 +1,5 @@
+studentId,name,email,score
+SV001,Nguyen Van A,a@example.com,8.5
+SV002,Tran Thi B,b@example.com,9.0
+SV003,Le Van C,,7.0
+SV004,Pham Thi D,d@example.com,6.5

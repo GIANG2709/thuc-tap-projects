@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Batch Processing Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="shell">
+    <section class="topbar">
+        <div>
+            <p class="eyebrow">Spring Batch + S3 Input</p>
+            <h1>Batch Processing Dashboard</h1>
+        </div>
+        <div class="actions">
+            <input id="fileKey" value="classpath:sample/students.csv" aria-label="File key">
+            <button id="runBatch">Run Batch</button>
+            <button id="useExcel" class="secondary">Excel Demo</button>
+            <button id="refreshData" class="secondary">Refresh</button>
+            <button id="exportCsv" class="secondary">Export CSV</button>
+        </div>
+    </section>
+
+    <section class="metrics" aria-label="Batch statistics">
+        <article class="metric">
+            <span>Total Rows</span>
+            <strong id="totalRows">0</strong>
+        </article>
+        <article class="metric success">
+            <span>Valid Rows</span>
+            <strong id="validRows">0</strong>
+        </article>
+        <article class="metric danger">
+            <span>Invalid Rows</span>
+            <strong id="invalidRows">0</strong>
+        </article>
+        <article class="metric">
+            <span>Last Job</span>
+            <strong id="jobStatus">Ready</strong>
+        </article>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Processed Records</h2>
+                <p id="sourceLabel">classpath:sample/students.csv</p>
+            </div>
+            <a href="/h2-console" target="_blank" rel="noreferrer">Open H2</a>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Row</th>
+                    <th>Student</th>
+                    <th>Email</th>
+                    <th>Score</th>
+                    <th>Status</th>
+                    <th>Error</th>
+                </tr>
+                </thead>
+                <tbody id="recordsBody">
+                <tr>
+                    <td colspan="6" class="empty">No records loaded</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
