@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Lịch hẹn')}"></head>
+<body>
+<div class="container-fluid app-shell"><div class="row">
+    <div class="col-md-3 col-lg-2 p-0" th:insert="~{fragments :: sidebar('appointments')}"></div>
+    <main class="col-md-9 col-lg-10 content">
+        <div class="toolbar">
+            <div><h1 class="page-title" th:text="${appointment.id == null ? 'Thêm lịch hẹn' : 'Cập nhật lịch hẹn'}">Lịch hẹn</h1><p class="page-subtitle">Đặt lịch khám và theo dõi trạng thái.</p></div>
+            <a class="btn btn-outline-secondary" th:href="@{/appointments}"><i data-lucide="arrow-left"></i> Quay lại</a>
+        </div>
+        <form class="form-surface" th:action="@{/appointments}" th:object="${appointment}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label">Bệnh nhân</label><select class="form-select" th:field="*{patient}"><option value="">Chọn</option><option th:each="patient : ${patients}" th:value="${patient.id}" th:text="${patient.fullName}"></option></select><div class="text-error" th:errors="*{patient}"></div></div>
+                <div class="col-md-3"><label class="form-label">Thời gian</label><input class="form-control" type="datetime-local" th:field="*{appointmentTime}"><div class="text-error" th:errors="*{appointmentTime}"></div></div>
+                <div class="col-md-3"><label class="form-label">Trạng thái</label><select class="form-select" th:field="*{status}"><option th:each="status : ${statuses}" th:value="${status}" th:text="${status.label}"></option></select><div class="text-error" th:errors="*{status}"></div></div>
+                <div class="col-md-6"><label class="form-label">Bác sĩ/phòng</label><input class="form-control" th:field="*{provider}"><div class="text-error" th:errors="*{provider}"></div></div>
+                <div class="col-md-6"><label class="form-label">Lý do</label><input class="form-control" th:field="*{reason}"><div class="text-error" th:errors="*{reason}"></div></div>
+                <div class="col-12"><label class="form-label">Ghi chú</label><textarea class="form-control" rows="3" th:field="*{notes}"></textarea></div>
+            </div>
+            <div class="mt-4 d-flex justify-content-end gap-2"><a class="btn btn-outline-secondary" th:href="@{/appointments}">Hủy</a><button class="btn btn-primary" type="submit"><i data-lucide="save"></i> Lưu</button></div>
+        </form>
+    </main>
+</div></div>
+<script>lucide.createIcons();</script>
+</body>
+</html>
