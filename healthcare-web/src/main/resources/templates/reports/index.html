@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Báo cáo nhanh')}"></head>
+<body>
+<div class="container-fluid app-shell"><div class="row">
+    <div class="col-md-3 col-lg-2 p-0" th:insert="~{fragments :: sidebar('reports')}"></div>
+    <main class="col-md-9 col-lg-10 content">
+        <div class="toolbar">
+            <div><h1 class="page-title">Báo cáo nhanh</h1><p class="page-subtitle">Các chỉ báo được tính trực tiếp từ dữ liệu hiện tại.</p></div>
+        </div>
+        <div class="row g-3">
+            <div class="col-xl-7">
+                <section class="panel">
+                    <div class="panel-header"><h2 class="panel-title">Top bệnh nhân BMI cao nhất</h2></div>
+                    <table class="table table-hover align-middle">
+                        <thead><tr><th>Bệnh nhân</th><th>Lần đo gần nhất</th><th>Chiều cao</th><th>Cân nặng</th><th>BMI</th></tr></thead>
+                        <tbody>
+                        <tr th:each="row : ${topBmiPatients}">
+                            <td class="fw-semibold" th:text="${row.patient.fullName}">Tên</td>
+                            <td th:text="${#temporals.format(row.latestMetric.measuredAt, 'dd/MM/yyyy')}">01/01/2026</td>
+                            <td th:text="${row.latestMetric.heightCm + ' cm'}">170 cm</td>
+                            <td th:text="${row.latestMetric.weightKg + ' kg'}">70 kg</td>
+                            <td><span class="badge-soft" th:text="${row.bmi}">24</span></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(topBmiPatients)}"><td colspan="5" class="text-center text-muted py-4">Chưa đủ dữ liệu BMI.</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+            <div class="col-xl-5">
+                <section class="panel">
+                    <div class="panel-header"><h2 class="panel-title">Tỷ lệ huyết áp cao trong 14 ngày</h2></div>
+                    <div class="p-3">
+                        <div class="stat-value" th:text="${bpRatio.percentage + '%'}">0%</div>
+                        <p class="page-subtitle">
+                            Từ <span th:text="${#temporals.format(bpRatio.fromDate, 'dd/MM/yyyy')}">01/01</span>
+                            đến <span th:text="${#temporals.format(bpRatio.toDate, 'dd/MM/yyyy')}">14/01</span>
+                        </p>
+                        <p class="mb-0">
+                            <span class="badge-soft badge-danger-soft" th:text="${bpRatio.highMeasurements + ' lần cao'}">0 lần cao</span>
+                            <span class="badge-soft" th:text="${bpRatio.totalMeasurements + ' tổng lần đo'}">0 tổng</span>
+                        </p>
+                    </div>
+                </section>
+                <section class="panel">
+                    <div class="panel-header"><h2 class="panel-title">Thuốc đang active hôm nay</h2></div>
+                    <table class="table table-hover align-middle">
+                        <thead><tr><th>Thuốc</th><th>Bệnh nhân</th><th>Đến ngày</th></tr></thead>
+                        <tbody>
+                        <tr th:each="prescription : ${activePrescriptions}">
+                            <td class="fw-semibold" th:text="${prescription.medicationName}">Thuốc</td>
+                            <td th:text="${prescription.patient.fullName}">Tên</td>
+                            <td th:text="${#temporals.format(prescription.endDate, 'dd/MM/yyyy')}">01/01/2026</td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(activePrescriptions)}"><td colspan="3" class="text-center text-muted py-4">Không có thuốc active hôm nay.</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+        </div>
+    </main>
+</div></div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

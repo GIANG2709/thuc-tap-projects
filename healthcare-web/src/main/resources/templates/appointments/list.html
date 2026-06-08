@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Lịch hẹn')}"></head>
+<body>
+<div class="container-fluid app-shell"><div class="row">
+    <div class="col-md-3 col-lg-2 p-0" th:insert="~{fragments :: sidebar('appointments')}"></div>
+    <main class="col-md-9 col-lg-10 content">
+        <div class="toolbar">
+            <div><h1 class="page-title">Lịch hẹn</h1><p class="page-subtitle">Quản lý lịch khám, bác sĩ/phòng và trạng thái xử lý.</p></div>
+            <a class="btn btn-primary" th:href="@{/appointments/new}"><i data-lucide="calendar-plus"></i> Thêm lịch</a>
+        </div>
+        <section class="panel">
+            <table class="table table-hover align-middle">
+                <thead><tr><th>Thời gian</th><th>Bệnh nhân</th><th>Bác sĩ/phòng</th><th>Lý do</th><th>Trạng thái</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="appointment : ${appointments}">
+                    <td th:text="${#temporals.format(appointment.appointmentTime, 'dd/MM/yyyy HH:mm')}">01/01/2026</td>
+                    <td class="fw-semibold" th:text="${appointment.patient.fullName}">Tên</td>
+                    <td th:text="${appointment.provider}">BS</td>
+                    <td th:text="${appointment.reason}">Lý do</td>
+                    <td><span class="badge-soft" th:text="${appointment.status.label}">Đã đặt</span></td>
+                    <td class="actions">
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/appointments/{id}/edit(id=${appointment.id})}"><i data-lucide="pencil"></i></a>
+                        <form th:action="@{/appointments/{id}/delete(id=${appointment.id})}" method="post"><button class="btn btn-sm btn-outline-danger" type="submit"><i data-lucide="trash-2"></i></button></form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(appointments)}"><td colspan="6" class="text-center text-muted py-4">Chưa có lịch hẹn.</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div></div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

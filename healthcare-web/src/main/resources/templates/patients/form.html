@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Hồ sơ bệnh nhân')}"></head>
+<body>
+<div class="container-fluid app-shell"><div class="row">
+    <div class="col-md-3 col-lg-2 p-0" th:insert="~{fragments :: sidebar('patients')}"></div>
+    <main class="col-md-9 col-lg-10 content">
+        <div class="toolbar">
+            <div><h1 class="page-title" th:text="${patient.id == null ? 'Thêm bệnh nhân' : 'Cập nhật bệnh nhân'}">Bệnh nhân</h1><p class="page-subtitle">Thông tin định danh và liên hệ.</p></div>
+            <a class="btn btn-outline-secondary" th:href="@{/patients}"><i data-lucide="arrow-left"></i> Quay lại</a>
+        </div>
+        <form class="form-surface" th:action="@{/patients}" th:object="${patient}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label">Họ tên</label><input class="form-control" th:field="*{fullName}"><div class="text-error" th:errors="*{fullName}"></div></div>
+                <div class="col-md-3"><label class="form-label">Ngày sinh</label><input class="form-control" type="date" th:field="*{dateOfBirth}"><div class="text-error" th:errors="*{dateOfBirth}"></div></div>
+                <div class="col-md-3"><label class="form-label">Giới tính</label><select class="form-select" th:field="*{gender}"><option value="">Chọn</option><option th:each="gender : ${genders}" th:value="${gender}" th:text="${gender.label}"></option></select><div class="text-error" th:errors="*{gender}"></div></div>
+                <div class="col-md-4"><label class="form-label">Điện thoại</label><input class="form-control" th:field="*{phone}"><div class="text-error" th:errors="*{phone}"></div></div>
+                <div class="col-md-4"><label class="form-label">Email</label><input class="form-control" type="email" th:field="*{email}"><div class="text-error" th:errors="*{email}"></div></div>
+                <div class="col-md-4"><label class="form-label">Địa chỉ</label><input class="form-control" th:field="*{address}"></div>
+            </div>
+            <div class="mt-4 d-flex justify-content-end gap-2">
+                <a class="btn btn-outline-secondary" th:href="@{/patients}">Hủy</a>
+                <button class="btn btn-primary" type="submit"><i data-lucide="save"></i> Lưu</button>
+            </div>
+        </form>
+    </main>
+</div></div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

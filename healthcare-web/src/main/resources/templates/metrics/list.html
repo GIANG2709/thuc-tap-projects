@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Chỉ số sức khỏe')}"></head>
+<body>
+<div class="container-fluid app-shell"><div class="row">
+    <div class="col-md-3 col-lg-2 p-0" th:insert="~{fragments :: sidebar('metrics')}"></div>
+    <main class="col-md-9 col-lg-10 content">
+        <div class="toolbar">
+            <div><h1 class="page-title">Chỉ số sức khỏe</h1><p class="page-subtitle">Chiều cao, cân nặng, BMI, huyết áp và nhịp tim.</p></div>
+            <a class="btn btn-primary" th:href="@{/metrics/new}"><i data-lucide="plus"></i> Thêm lần đo</a>
+        </div>
+        <section class="panel">
+            <table class="table table-hover align-middle">
+                <thead><tr><th>Ngày đo</th><th>Bệnh nhân</th><th>BMI</th><th>Huyết áp</th><th>Mạch</th><th>Ghi chú</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="metric : ${metrics}">
+                    <td th:text="${#temporals.format(metric.measuredAt, 'dd/MM/yyyy')}">01/01/2026</td>
+                    <td class="fw-semibold" th:text="${metric.patient.fullName}">Tên</td>
+                    <td th:text="${metric.bmi}">23.1</td>
+                    <td><span th:class="${metric.highBloodPressure ? 'badge-soft badge-danger-soft' : 'badge-soft badge-ok-soft'}" th:text="${metric.systolic + '/' + metric.diastolic}">120/80</span></td>
+                    <td th:text="${metric.heartRate}">72</td>
+                    <td th:text="${metric.notes}">Ghi chú</td>
+                    <td class="actions">
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/metrics/{id}/edit(id=${metric.id})}"><i data-lucide="pencil"></i></a>
+                        <form th:action="@{/metrics/{id}/delete(id=${metric.id})}" method="post"><button class="btn btn-sm btn-outline-danger" type="submit"><i data-lucide="trash-2"></i></button></form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(metrics)}"><td colspan="7" class="text-center text-muted py-4">Chưa có lần đo.</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div></div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

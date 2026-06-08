@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Đơn thuốc')}"></head>
+<body>
+<div class="container-fluid app-shell"><div class="row">
+    <div class="col-md-3 col-lg-2 p-0" th:insert="~{fragments :: sidebar('prescriptions')}"></div>
+    <main class="col-md-9 col-lg-10 content">
+        <div class="toolbar">
+            <div><h1 class="page-title" th:text="${prescription.id == null ? 'Thêm đơn thuốc' : 'Cập nhật đơn thuốc'}">Đơn thuốc</h1><p class="page-subtitle">Thuốc active khi ngày hôm nay nằm trong khoảng hiệu lực.</p></div>
+            <a class="btn btn-outline-secondary" th:href="@{/prescriptions}"><i data-lucide="arrow-left"></i> Quay lại</a>
+        </div>
+        <form class="form-surface" th:action="@{/prescriptions}" th:object="${prescription}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label">Bệnh nhân</label><select class="form-select" th:field="*{patient}"><option value="">Chọn</option><option th:each="patient : ${patients}" th:value="${patient.id}" th:text="${patient.fullName}"></option></select><div class="text-error" th:errors="*{patient}"></div></div>
+                <div class="col-md-6"><label class="form-label">Tên thuốc</label><input class="form-control" th:field="*{medicationName}"><div class="text-error" th:errors="*{medicationName}"></div></div>
+                <div class="col-md-3"><label class="form-label">Liều dùng</label><input class="form-control" th:field="*{dosage}"><div class="text-error" th:errors="*{dosage}"></div></div>
+                <div class="col-md-3"><label class="form-label">Tần suất</label><input class="form-control" th:field="*{frequency}"><div class="text-error" th:errors="*{frequency}"></div></div>
+                <div class="col-md-3"><label class="form-label">Bắt đầu</label><input class="form-control" type="date" th:field="*{startDate}"><div class="text-error" th:errors="*{startDate}"></div></div>
+                <div class="col-md-3"><label class="form-label">Kết thúc</label><input class="form-control" type="date" th:field="*{endDate}"><div class="text-error" th:errors="*{endDate}"></div></div>
+                <div class="col-12"><label class="form-label">Hướng dẫn</label><textarea class="form-control" rows="3" th:field="*{instructions}"></textarea></div>
+            </div>
+            <div class="mt-4 d-flex justify-content-end gap-2"><a class="btn btn-outline-secondary" th:href="@{/prescriptions}">Hủy</a><button class="btn btn-primary" type="submit"><i data-lucide="save"></i> Lưu</button></div>
+        </form>
+    </main>
+</div></div>
+<script>lucide.createIcons();</script>
+</body>
+</html>
