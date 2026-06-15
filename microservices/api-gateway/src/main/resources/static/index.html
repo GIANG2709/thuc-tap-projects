@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Microservices management dashboard">
+    <title>Nexus Commerce</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">N</div>
+            <div>
+                <strong>Nexus</strong>
+                <span>Commerce OS</span>
+            </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Điều hướng chính">
+            <button class="nav-item active" data-page="overview">
+                <span class="nav-icon">⌂</span>
+                Tổng quan
+            </button>
+            <button class="nav-item" data-page="users">
+                <span class="nav-icon">◉</span>
+                Người dùng
+                <span class="nav-count" id="nav-user-count">0</span>
+            </button>
+            <button class="nav-item" data-page="products">
+                <span class="nav-icon">◇</span>
+                Sản phẩm
+                <span class="nav-count" id="nav-product-count">0</span>
+            </button>
+            <button class="nav-item" data-page="orders">
+                <span class="nav-icon">▣</span>
+                Đơn hàng
+                <span class="nav-count" id="nav-order-count">0</span>
+            </button>
+        </nav>
+
+        <div class="system-card">
+            <div class="system-row">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>Hệ thống ổn định</strong>
+                    <span>4 services đang hoạt động</span>
+                </div>
+            </div>
+            <a href="http://localhost:8761" target="_blank" rel="noreferrer">Mở Eureka Dashboard</a>
+        </div>
+
+        <div class="profile">
+            <div class="avatar">ND</div>
+            <div>
+                <strong>Nguyễn Đạt</strong>
+                <span>Administrator</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="icon-button menu-button" id="menu-button" aria-label="Mở menu">☰</button>
+            <div class="global-search">
+                <span>⌕</span>
+                <input id="global-search" type="search" placeholder="Tìm nhanh trong trang hiện tại...">
+                <kbd>Ctrl K</kbd>
+            </div>
+            <div class="topbar-actions">
+                <button class="icon-button refresh-button" id="refresh-button" aria-label="Làm mới dữ liệu">↻</button>
+                <div class="live-pill"><span></span> Live</div>
+            </div>
+        </header>
+
+        <div class="content-wrap">
+            <section class="page active" id="page-overview">
+                <div class="page-heading overview-heading">
+                    <div>
+                        <span class="eyebrow">TRUNG TÂM ĐIỀU HÀNH</span>
+                        <h1>Chào buổi chiều, Đạt.</h1>
+                        <p>Mọi dịch vụ đang vận hành tốt. Đây là tổng quan hệ thống của bạn.</p>
+                    </div>
+                    <div class="date-chip" id="current-date"></div>
+                </div>
+
+                <div class="metric-grid">
+                    <article class="metric-card metric-violet">
+                        <div class="metric-top">
+                            <span class="metric-icon">◉</span>
+                            <span class="trend">Dữ liệu thật</span>
+                        </div>
+                        <strong id="metric-users">0</strong>
+                        <span>Tổng người dùng</span>
+                        <div class="metric-glow"></div>
+                    </article>
+                    <article class="metric-card metric-orange">
+                        <div class="metric-top">
+                            <span class="metric-icon">◇</span>
+                            <span class="trend">Kho hàng</span>
+                        </div>
+                        <strong id="metric-products">0</strong>
+                        <span>Sản phẩm đang quản lý</span>
+                        <div class="metric-glow"></div>
+                    </article>
+                    <article class="metric-card metric-blue">
+                        <div class="metric-top">
+                            <span class="metric-icon">▣</span>
+                            <span class="trend">Đơn hàng</span>
+                        </div>
+                        <strong id="metric-orders">0</strong>
+                        <span>Tổng đơn đã tạo</span>
+                        <div class="metric-glow"></div>
+                    </article>
+                    <article class="metric-card metric-green">
+                        <div class="metric-top">
+                            <span class="metric-icon">₫</span>
+                            <span class="trend">Doanh thu</span>
+                        </div>
+                        <strong id="metric-revenue">0 ₫</strong>
+                        <span>Tổng giá trị đơn hàng</span>
+                        <div class="metric-glow"></div>
+                    </article>
+                </div>
+
+                <div class="overview-grid">
+                    <article class="panel activity-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">HOẠT ĐỘNG</span>
+                                <h2>Đơn hàng gần đây</h2>
+                            </div>
+                            <button class="text-button" data-go="orders">Xem tất cả →</button>
+                        </div>
+                        <div id="recent-orders" class="recent-list"></div>
+                    </article>
+
+                    <article class="panel inventory-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">KHO HÀNG</span>
+                                <h2>Tình trạng sản phẩm</h2>
+                            </div>
+                        </div>
+                        <div class="donut-wrap">
+                            <div class="donut" id="stock-donut">
+                                <div><strong id="stock-total">0</strong><span>Tồn kho</span></div>
+                            </div>
+                            <div class="legend">
+                                <div><span class="legend-dot healthy"></span><span>Còn hàng</span><strong id="healthy-products">0</strong></div>
+                                <div><span class="legend-dot low"></span><span>Sắp hết</span><strong id="low-products">0</strong></div>
+                                <div><span class="legend-dot empty"></span><span>Hết hàng</span><strong id="empty-products">0</strong></div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="page" id="page-users">
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">KHÁCH HÀNG</span>
+                        <h1>Quản lý người dùng</h1>
+                        <p>Theo dõi và cập nhật tài khoản trong hệ thống.</p>
+                    </div>
+                    <button class="primary-button" data-open-modal="user">+ Thêm người dùng</button>
+                </div>
+                <div class="panel table-panel">
+                    <div class="table-toolbar">
+                        <div class="section-search"><span>⌕</span><input data-table-search="users" placeholder="Tìm theo tên hoặc email"></div>
+                        <span class="result-count" id="users-result-count"></span>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead><tr><th>Người dùng</th><th>Email</th><th>Mã tài khoản</th><th class="actions-cell">Thao tác</th></tr></thead>
+                            <tbody id="users-table"></tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state" id="users-empty">
+                        <div class="empty-icon">◉</div><h3>Chưa có người dùng</h3><p>Tạo tài khoản đầu tiên để bắt đầu.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page" id="page-products">
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">DANH MỤC</span>
+                        <h1>Quản lý sản phẩm</h1>
+                        <p>Kiểm soát giá bán và số lượng tồn kho.</p>
+                    </div>
+                    <button class="primary-button" data-open-modal="product">+ Thêm sản phẩm</button>
+                </div>
+                <div class="product-cards" id="product-cards"></div>
+                <div class="empty-state panel" id="products-empty">
+                    <div class="empty-icon">◇</div><h3>Chưa có sản phẩm</h3><p>Thêm sản phẩm đầu tiên vào danh mục.</p>
+                </div>
+            </section>
+
+            <section class="page" id="page-orders">
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">GIAO DỊCH</span>
+                        <h1>Quản lý đơn hàng</h1>
+                        <p>Tạo đơn và theo dõi trạng thái xử lý.</p>
+                    </div>
+                    <button class="primary-button" data-open-modal="order">+ Tạo đơn hàng</button>
+                </div>
+                <div class="panel table-panel">
+                    <div class="table-toolbar order-toolbar">
+                        <div class="section-search"><span>⌕</span><input data-table-search="orders" placeholder="Tìm theo mã đơn, user hoặc product"></div>
+                        <select id="order-filter" aria-label="Lọc trạng thái">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="CREATED">Mới tạo</option>
+                            <option value="CONFIRMED">Đã xác nhận</option>
+                            <option value="SHIPPING">Đang giao</option>
+                            <option value="COMPLETED">Hoàn thành</option>
+                            <option value="CANCELLED">Đã hủy</option>
+                        </select>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead><tr><th>Đơn hàng</th><th>Khách hàng</th><th>Sản phẩm</th><th>Số lượng</th><th>Tổng tiền</th><th>Trạng thái</th><th class="actions-cell">Thao tác</th></tr></thead>
+                            <tbody id="orders-table"></tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state" id="orders-empty">
+                        <div class="empty-icon">▣</div><h3>Chưa có đơn hàng</h3><p>Tạo đơn hàng đầu tiên để bắt đầu.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+            <div><span class="eyebrow" id="modal-eyebrow">THÊM MỚI</span><h2 id="modal-title"></h2></div>
+            <button class="modal-close" id="modal-close" aria-label="Đóng">×</button>
+        </div>
+        <form id="entity-form">
+            <div id="form-fields"></div>
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" id="modal-cancel">Hủy</button>
+                <button type="submit" class="primary-button" id="form-submit">Lưu dữ liệu</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="/app.js"></script>
+</body>
+</html>
